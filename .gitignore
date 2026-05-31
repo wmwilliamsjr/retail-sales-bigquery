@@ -1,0 +1,8 @@
+# Generated data + exported results - reproducible, no need to commit
+data/
+query_results/
+*.csv
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,65 @@
+# Retail Sales Analysis (Google BigQuery)
+
+**Author:** Wendell Williams Jr.
+**Tools:** Google BigQuery (Standard SQL), Python (pandas, matplotlib)
+**Repo:** https://github.com/wmwilliamsjr/retail-sales-bigquery
+
+## The Question
+For a multi-region retailer, where do revenue and profit come from — across categories,
+products, stores, and customers — and which trends, customer segments, and operational
+issues should management act on?
+
+## Why It Matters
+Retail and e-commerce teams run exactly this analysis to steer merchandising, marketing,
+and inventory. The techniques — trend analysis, cohort logic, RFM segmentation, and ranking
+within groups — transfer directly to any analytics role, and the work runs on BigQuery, a
+cloud data warehouse used in real production environments.
+
+## What I Found
+1. The business generated **$866K in net revenue** across **5,563 completed orders**, moving
+   **19,136 units** at an **average order value of $155.68**.
+2. **Electronics led on both fronts** — highest revenue (~$239K) *and* highest gross margin at
+   **61%** — making it the clear anchor category.
+3. Revenue was **episodic rather than steadily growing**, bouncing month to month; the sharpest
+   single-month gain was **+16.6% in March**.
+4. The **top 20 customers by RFM score all classified as "Champions"** — the most recent,
+   frequent, and highest-spending segment — making them the clearest **retention priority**.
+5. **Sports & Outdoors had the highest return rate at 5%**, worth a closer look at sizing or
+   product fit.
+
+## Methodology
+- **Data warehouse:** loaded a 5-table retail model (stores, customers, products, orders,
+  order_items) into a Google BigQuery dataset.
+- **Data:** generated a seeded, reproducible dataset (~6,000 orders) — see `python/generate_data.py`.
+- **Analysis:** 13 commented BigQuery Standard SQL queries spanning aggregation/joins,
+  time-series with `LAG` and running totals, RFM segmentation with `NTILE`, store ranking with
+  `RANK` (River North led the Midwest region), and operational metrics — see
+  `sql/03_business_analysis.sql`.
+- **Visualization:** Python + matplotlib — see `python/visualize.py` and `charts/`.
+
+## Key Charts
+![Monthly Revenue Trend](charts/01_monthly_trend.png)
+![Revenue by Category](charts/02_revenue_by_category.png)
+![Top Customers](charts/03_top_customers.png)
+
+![BigQuery console](screenshots/bigquery_console.png)
+
+## Repository Structure
+```
+retail-sales-bigquery/
+├── README.md
+├── sql/          # exploration + 13 analytical queries
+├── python/       # data generator + chart script
+├── charts/       # PNG outputs
+└── screenshots/  # BigQuery console screenshot
+```
+
+## Limitations & Next Steps
+- Data is synthetic (seeded for reproducibility); patterns are realistic but not real-world.
+- A natural follow-up is a Power BI or Looker Studio dashboard on the same data.
+
+## About Me
+Pharmacy data professional with 10+ years in 340B-covered hospitals and a Federally Qualified
+Health Center, now pursuing a B.S. in Data Analytics at SNHU and Google Advanced Data Analytics
+certified. I build end-to-end analytics projects in SQL, Python, and BigQuery, and I'm open to
+Data Analyst and Pharmacy Data Analyst roles in managed care.
