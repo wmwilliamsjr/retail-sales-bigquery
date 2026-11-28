@@ -48,11 +48,22 @@ cloud data warehouse used in real production environments.
 ```
 retail-sales-bigquery/
 ├── README.md
-├── sql/          # exploration + 13 analytical queries
+├── sql/          # 03_business_analysis.sql: 13 analytical queries (A1–E2)
 ├── python/       # data generator + chart script
+├── requirements.txt
+├── LICENSE
 ├── charts/       # PNG outputs
 └── screenshots/  # BigQuery console screenshot
 ```
+
+## Run it
+
+1. Install packages: `pip install -r requirements.txt`
+2. Generate the data (seeded, so it's identical every run): `cd python` then `python generate_data.py`. This writes 5 CSVs to `data/`.
+3. In the Google Cloud console, create a BigQuery dataset named `retail_sales` and load each CSV as a table with the same name (`stores`, `customers`, `products`, `orders`, `order_items`), using schema auto-detect.
+4. Open `sql/03_business_analysis.sql` in the BigQuery editor and run the queries.
+5. Save three results as CSVs in `query_results/`: B1 → `monthly_trend.csv`, A2 → `revenue_by_category.csv`, C1 → `top_customers.csv`.
+6. Create the charts: `python visualize.py`
 
 ## Limitations & Next Steps
 - Data is synthetic (seeded for reproducibility); patterns are realistic but not real-world.
